@@ -2,7 +2,7 @@
   "invoice_id": "INV-010",
   "case_id": "CASE-INV-010",
   "thread_id": "CASE-INV-010",
-  "correlation_id": "d91278baab65",
+  "correlation_id": "4df3ba276d3f",
   "decision": "AUTO_CLEAR",
   "reasons": [],
   "evidence": [
@@ -10,20 +10,12 @@
     "PO-110",
     "GR-10",
     "V-05",
-    "P1",
-    "P2",
-    "P3",
-    "P4",
-    "P5",
-    "P6"
+    "P6",
+    "P9"
   ],
   "policy_clauses": [
-    "P1",
-    "P2",
-    "P3",
-    "P4",
-    "P5",
-    "P6"
+    "P6",
+    "P9"
   ],
   "approval_required": false,
   "action_executed": false,
@@ -32,7 +24,7 @@
   "review_id": "REV-INV-010",
   "explanation": "INV-010 -> AUTO_CLEAR. Invoice total INR 14000.",
   "next_action": "Record the simulated clearance in the audit log. No payment is made.",
-  "explanation_source": "deterministic_fallback",
+  "explanation_source": "langchain",
   "crew_status": "NOT_REQUIRED",
   "autogen_status": "NOT_REQUIRED",
   "audit_created": true,
@@ -41,7 +33,7 @@
     "[three_way_match] decision=AUTO_CLEAR reasons=[]",
     "[direct_clear] clean invoice; no specialist review needed",
     "[deterministic_decision] final_decision=AUTO_CLEAR (from rules)",
-    "[explain_findings] explanation_source=deterministic_fallback",
+    "[explain_findings] explanation_source=langchain",
     "[audit_write] final_status=AUTO_CLEARED_SIMULATION audit_created=True"
   ]
 }

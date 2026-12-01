@@ -97,7 +97,9 @@ def _to_decimal(value: Any) -> Decimal | None:
     except (InvalidOperation, ValueError, TypeError):
         return None
 
-    if number <= 0:
+    # NaN / Infinity parse as Decimals, and comparing NaN raises InvalidOperation,
+    # so reject anything that is not a finite number first.
+    if not number.is_finite() or number <= 0:
         return None
 
     return number
@@ -645,16 +647,11 @@ def evaluate_invoice(
 
         decision = "NEEDS_INFORMATION"
 
-    # High-risk vendor.
-    #
-    # This position follows the supplied 14-invoice
-    # expected-answer contract, including INV-008.
-
-    elif high_risk_vendor:
-
-        decision = "FINANCE_APPROVAL"
-
     # 2. Quantity / price / vendor exception
+    #
+    # Checked BEFORE the high-risk / threshold rules: P2, P3 and P4 say any
+    # exception is a HOLD, so a high-risk vendor must not bypass them
+    # (e.g. INV-008 bills 8 but only 7 were received -> HOLD_FOR_REVIEW).
 
     elif any(
         flag in flags
@@ -669,9 +666,9 @@ def evaluate_invoice(
 
         decision = "POSSIBLE_DUPLICATE"
 
-    # 4. Threshold approval
+    # 4. Threshold approval (P6) or high-risk vendor (P7)
 
-    elif "OVER_THRESHOLD" in flags:
+    elif "OVER_THRESHOLD" in flags or high_risk_vendor:
 
         decision = "FINANCE_APPROVAL"
 

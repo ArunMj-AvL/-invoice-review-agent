@@ -20,7 +20,8 @@ def _mock_review(
     rule_result: dict[str, Any],
 ) -> dict[str, Any]:
     decision = rule_result.get("decision", "UNKNOWN")
-    flags = rule_result.get("flags", [])
+    # The rules engine reports its findings under "reasons"; older callers used "flags".
+    flags = rule_result.get("reasons", rule_result.get("flags", []))
     concerns = [str(flag) for flag in flags] if isinstance(flags, list) else []
 
     if decision == "AUTO_CLEAR" and not concerns:
