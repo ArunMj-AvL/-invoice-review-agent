@@ -12,6 +12,7 @@ venv/
 
 # Runtime output (generated when running the app)
 audit_log.jsonl
+demo_data/
 *.sqlite
 *.sqlite3
 *.db

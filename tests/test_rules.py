@@ -13,7 +13,8 @@ EXPECTED_DECISIONS = {
     "INV-005": "AUTO_CLEAR",
     "INV-006": "FINANCE_APPROVAL",
     "INV-007": "FINANCE_APPROVAL",
-    "INV-008": "FINANCE_APPROVAL",
+    # Billed 8 but GR-08 received only 7 -> P2 hold. High-risk vendor V-06 (P7) does not bypass it.
+    "INV-008": "HOLD_FOR_REVIEW",
     "INV-009": "HOLD_FOR_REVIEW",
     "INV-010": "AUTO_CLEAR",
     "INV-011": "HOLD_FOR_REVIEW",

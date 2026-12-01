@@ -71,6 +71,17 @@ Source of the diagram: `docs/architecture_graph.mmd`.
 
 More detail: [failure analysis](docs/failure_analysis.md), [answers to the review questions](docs/review_answers.md), [benchmark](docs/benchmark.md).
 
+### Web interface (Streamlit)
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+Opens in the browser. Pick an invoice, press **Run review**, read the recommendation and the reasons, and approve or
+reject when a person is needed. The tabs show all invoices, the audit log (downloadable) and a short "how it works".
+It uses the same LangGraph workflow as `main.py`, runs on mock models by default and never makes a payment.
+Demo data is stored in `demo_data/` (ignored by git); the sidebar button starts a fresh demo.
+
 ## Run commands
 All commands run from the repository root with the virtual environment active and `USE_MOCK_LLM=1` in `.env`.
 
@@ -82,6 +93,10 @@ python main.py --reject  INV-004 --actor alice                                 #
 python main.py --demo interrupt   # pause, replay, resume, replay: exactly one audit entry
 python main.py --demo failure     # forced CrewAI timeout: 3 attempts, then escalation
 python main.py --examples         # writes examples/*.json and docs/execution_trace.md
+python -m examples.run_langchain_standalone  # LangChain chain on its own (one input, one output)
+python -m examples.run_crew_standalone       # CrewAI crew on its own
+python -m examples.run_autogen_standalone    # AutoGen team on its own
+python -m examples.benchmark_compare         # 4-way comparison -> docs/benchmark_comparison.md
 python -m pytest -q               # all tests (mocked models, no API key needed)
 ```
 

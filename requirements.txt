@@ -9,4 +9,5 @@ crewai
 autogen-agentchat
 autogen-ext[openai]
 python-dotenv
+streamlit
 pytest
